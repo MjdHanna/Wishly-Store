@@ -247,7 +247,7 @@
   "Order Summary": "Order Summary",
   "Recipient": "Recipient",
   "Choose Follower": "Choose Follower",
-  "Gift Recipient ✨": "Gift Recipient ✨",
+  "Gift Recipient": "Gift Recipient",
   "Choose who will receive this gift": "Choose who will receive this gift",
   "More From This Store": "More From This Store",
   "Friends": "Friends",
@@ -455,5 +455,6 @@
   "Missing Amount": "Missing Amount",
   "Insufficient balance. Please recharge your wallet to complete this order.": "Insufficient balance. Please recharge your wallet to complete this order.",
   "Pay & Place Order": "Pay & Place Order",
-  "Insufficient Balance": "Insufficient Balance"
+  "Insufficient Balance": "Insufficient Balance",
+  "Order placed and paid successfully!": "Order placed and paid successfully!"
 }

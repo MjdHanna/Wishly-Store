@@ -247,7 +247,7 @@
   "Order Summary": "ملخص الطلب",
   "Recipient": "المتلقي",
   "Choose Follower": "اختر متابعًا لك",
-  "Gift Recipient ✨": "متلقي الهدية ✨",
+  "Gift Recipient": "متلقي الهدية ",
   "Choose who will receive this gift": "اختر من سيتلقى هذه الهدية",
   "More From This Store": "المزيد من هذا المتجر",
   "Friends": "الأصدقاء",
@@ -456,5 +456,6 @@
   "Missing Amount": "المبلغ المفقود",
   "Insufficient balance. Please recharge your wallet to complete this order.": "الرصيد غير كافٍ. يرجى شحن محفظتك لإتمام هذا الطلب.",
   "Pay & Place Order": "الدفع وإتمام الطلب",
-  "Insufficient Balance": "رصيد غير كافٍ"
+  "Insufficient Balance": "رصيد غير كافٍ",
+  "Order placed and paid successfully!": "تم تقديم الطلب ودفع قيمته بنجاح!"
 }

@@ -104,7 +104,7 @@ const GiftCardSection = () => {
 
   return (
     <section className="relative w-full overflow-hidden bg-gray-50/50 py-16 lg:py-24">
-      {/* خلفية تزيينية بسيطة */}
+    
       <div className="absolute inset-0 z-0 pointer-events-none opacity-40">
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
         <div className="absolute top-1/2 -left-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl"></div>

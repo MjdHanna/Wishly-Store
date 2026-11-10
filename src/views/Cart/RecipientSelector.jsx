@@ -277,9 +277,7 @@ const RecipientSelector = ({ giftData, setGiftData }) => {
               p-5
             "
           >
-            <h4 className="font-black text-lg mb-3">
-              {t("Gift Recipient ✨")}
-            </h4>
+            <h4 className="font-black text-lg mb-3">{t("Gift Recipient")}</h4>
 
             {giftData.recipientType === "friend" && selectedFriend && (
               <div className="flex items-center gap-4">

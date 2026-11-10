@@ -1,6 +1,15 @@
 import React, { useMemo, useState, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import {
+  HiX,
+  HiCreditCard,
+  HiCurrencyDollar,
+  HiShoppingCart,
+  HiCheckCircle,
+  HiExclamationCircle,
+  HiTag,
+} from "react-icons/hi";
 import EmptyCartImage from "../../assets/images/Cart/Frame.png";
 import CartItem from "./CartItem";
 import GiftExperience from "./GiftExperience";
@@ -119,23 +128,17 @@ const Cart = () => {
     toast.success(t("Coupon removed"));
   };
 
-  
   const handleInitiateCheckout = async () => {
     try {
-      
       const payload = {};
 
-     
       if (appliedCoupon?.code) {
         payload.couponCode = appliedCoupon.code;
       }
 
-     
       if (giftData.enabled && giftData.coverId) {
         payload.giftWrapperId = String(giftData.coverId);
       }
-
-      
 
       const response = await calculatePrice(payload).unwrap();
 
@@ -143,17 +146,14 @@ const Cart = () => {
       setFinalServerPrice(serverPrice);
       setIsPaymentModalOpen(true);
     } catch (error) {
-     
       toast.error(t("Failed to calculate order price."));
     }
   };
- 
+
   const handleConfirmPayment = async () => {
     try {
-     
       const todayDate = new Date().toISOString().split("T")[0];
 
-     
       const checkoutPayload = {
         recipientType: giftData.recipientType || "self",
         deliveryDate: giftData.deliveryDate ? giftData.deliveryDate : todayDate,
@@ -254,20 +254,7 @@ const Cart = () => {
                 ))}
                 <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100 space-y-4 sm:space-y-5">
                   <div className="flex items-center gap-2">
-                    <svg
-                      className="w-5 h-5 text-[#7e2553]"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
-                      />
-                    </svg>
+                    <HiTag className="w-5 h-5 text-[#7e2553]" />
                     <h3 className="text-base sm:text-lg font-bold text-gray-800">
                       {t("Have a Promo Code?")}
                     </h3>
@@ -320,19 +307,7 @@ const Cart = () => {
                             className="flex-1 sm:flex-none flex items-center justify-between sm:justify-start gap-2 px-3 py-2 sm:py-1.5 rounded-lg border border-dashed border-primary/40 bg-primary/5 text-primary text-xs font-bold hover:bg-primary/10 transition-colors min-w-[140px]"
                           >
                             <div className="flex items-center gap-1.5">
-                              <svg
-                                className="w-3.5 h-3.5 text-[#7e2553] flex-shrink-0"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth="2"
-                                  d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
-                                />
-                              </svg>
+                              <HiTag className="w-3.5 h-3.5 text-[#7e2553] flex-shrink-0" />
                               <span>{coupon.code}</span>
                             </div>
                             <span className="bg-primary text-white px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">
@@ -367,7 +342,6 @@ const Cart = () => {
                     )}
                   </AnimatePresence>
                 </div>
-              
 
                 <GiftExperience giftData={giftData} setGiftData={setGiftData} />
               </div>
@@ -398,15 +372,20 @@ const Cart = () => {
               className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden"
               dir={isRTL ? "rtl" : "ltr"}
             >
+             
               <div className="p-6 text-center bg-gray-50 border-b border-gray-100 relative">
                 <button
+                  type="button"
                   onClick={() => setIsPaymentModalOpen(false)}
-                  className="absolute top-6 right-6 text-gray-400 hover:text-gray-700 transition"
+                  className={`absolute top-6 text-gray-400 hover:text-gray-700 transition ${
+                    isRTL ? "left-6" : "right-6"
+                  }`}
+                  aria-label="Close modal"
                 >
-                  ✕
+                  <HiX className="w-5 h-5" />
                 </button>
-                <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto text-3xl mb-4 shadow-inner">
-                  💳
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                  <HiCreditCard className="w-8 h-8 text-[#7e2553]" />
                 </div>
                 <h3 className="text-2xl font-black text-gray-900">
                   {t("Complete Payment")}
@@ -416,10 +395,14 @@ const Cart = () => {
                 </p>
               </div>
 
+             
               <div className="p-6 space-y-4">
+              
                 <div className="flex justify-between items-center bg-blue-50/50 p-4 rounded-2xl border border-blue-100">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">💰</span>
+                    <div className="w-9 h-9 rounded-xl bg-blue-100/70 flex items-center justify-center flex-shrink-0">
+                      <HiCurrencyDollar className="w-6 h-6 text-blue-600" />
+                    </div>
                     <span className="font-semibold text-gray-700">
                       {t("Your Balance")}
                     </span>
@@ -429,9 +412,12 @@ const Cart = () => {
                   </span>
                 </div>
 
+              
                 <div className="flex justify-between items-center bg-gray-50 p-4 rounded-2xl border border-gray-100">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">🛒</span>
+                    <div className="w-9 h-9 rounded-xl bg-gray-200/70 flex items-center justify-center flex-shrink-0">
+                      <HiShoppingCart className="w-5 h-5 text-gray-700" />
+                    </div>
                     <span className="font-semibold text-gray-700">
                       {t("Order Total")}
                     </span>
@@ -443,11 +429,15 @@ const Cart = () => {
 
                 <div className="border-t border-dashed border-gray-200 my-2" />
 
+               
                 {userBalance >= finalServerPrice ? (
                   <div className="flex justify-between items-center p-4 rounded-2xl bg-green-50 border border-green-100">
-                    <span className="font-bold text-green-800">
-                      {t("Balance After Payment")}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <HiCheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" />
+                      <span className="font-bold text-green-800">
+                        {t("Balance After Payment")}
+                      </span>
+                    </div>
                     <span className="font-black text-xl text-green-600">
                       ${(userBalance - finalServerPrice).toFixed(2)}
                     </span>
@@ -455,29 +445,35 @@ const Cart = () => {
                 ) : (
                   <div className="p-4 rounded-2xl bg-red-50 border border-red-100 text-center space-y-2">
                     <div className="flex justify-between items-center">
-                      <span className="font-bold text-red-800">
-                        {t("Missing Amount")}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <HiExclamationCircle className="w-5 h-5 text-red-600 flex-shrink-0" />
+                        <span className="font-bold text-red-800">
+                          {t("Missing Amount")}
+                        </span>
+                      </div>
                       <span className="font-black text-xl text-red-600">
                         ${(finalServerPrice - userBalance).toFixed(2)}
                       </span>
                     </div>
-                    <p className="text-xs text-red-500 font-medium bg-red-100/50 p-2 rounded-lg">
-                      ⚠️{" "}
-                      {t(
-                        "Insufficient balance. Please recharge your wallet to complete this order.",
-                      )}
+                    <p className="text-xs text-red-600 font-medium bg-red-100/60 p-2.5 rounded-xl flex items-center justify-center gap-1.5">
+                      <HiExclamationCircle className="w-4 h-4 flex-shrink-0" />
+                      <span>
+                        {t(
+                          "Insufficient balance. Please recharge your wallet to complete this order.",
+                        )}
+                      </span>
                     </p>
                   </div>
                 )}
               </div>
 
+             
               <div className="p-6 bg-gray-50 border-t border-gray-100 flex gap-3">
                 <button
                   type="button"
                   onClick={() => setIsPaymentModalOpen(false)}
                   disabled={isCheckingOut}
-                  className="flex-1 px-4 py-3.5 rounded-xl font-bold text-gray-600 bg-white border border-gray-200 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                  className="flex-1 px-4 py-3.5 rounded-xl font-bold text-gray-600 bg-white border border-gray-200 hover:bg-gray-100 transition-colors disabled:opacity-50"
                 >
                   {t("Cancel")}
                 </button>
